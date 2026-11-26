@@ -1,0 +1,21 @@
+# dépendances
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# rendus intermédiaires (images PNG pleine résolution, images de vidéo)
+/.render-cache/
+
+# rapports de tests générés
+/test-results/
+
+# environnement
+.env*
+!.env.example
+
+.DS_Store
+npm-debug.log*

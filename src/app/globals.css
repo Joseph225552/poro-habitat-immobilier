@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+/* ————————————————————————————————————————————————
+   Système graphique Poro Habitat Immobilier
+   ———————————————————————————————————————————————— */
+@theme {
+  --color-brand: #a81720;
+  --color-brand-dark: #751016;
+  --color-ink: #151515;
+  --color-anthracite: #292929;
+  --color-paper: #f8f7f4;
+  --color-line: #eae8e5;
+  --color-grey: #777777;
+  /* Gris texte assombri pour les petits textes : contraste ≥ 4,5:1 (WCAG AA) sur blanc cassé. */
+  --color-muted: #5f5f5f;
+  --color-whatsapp: #1f9d55;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 1px 2px rgb(21 21 21 / 0.04), 0 8px 24px -12px rgb(21 21 21 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(21 21 21 / 0.05), 0 24px 48px -20px rgb(21 21 21 / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site { padding-inline: 2rem; }
+  }
+  @media (min-width: 1280px) {
+    .container-site { padding-inline: 3rem; }
+  }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:hover { border-color: #cfccc7; }
+  .field:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(168 23 32 / 0.15); }
+  .field[aria-invalid='true'] { border-color: var(--color-brand); }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23292929' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-anthracite);
+  }
+  .demo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: rgb(21 21 21 / 0.78);
+    color: #fff;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Indicateur de défilement du hero */
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(220%); }
+}
+.scroll-cue-line { animation: scroll-cue 2.4s var(--ease-premium) infinite; }
+
+/* Mouvement cinématique lent de l'image d'accueil (désactivé en mouvement réduit) */
+@keyframes ken-burns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.ken-burns { animation: ken-burns 9s var(--ease-premium) both; }
+
+/* Squelette de chargement élégant */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eae8e5 25%, #f3f1ee 50%, #eae8e5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Animations d'entrée en CSS : elles démarrent dès le premier affichage, sans attendre JavaScript
+   (meilleur LCP). Désactivées automatiquement par la règle prefers-reduced-motion ci-dessus. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-up {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rise { animation: rise 0.9s var(--ease-premium) both; }
+.line-up { animation: line-up 1s var(--ease-premium) both; }
+.fade-in { animation: fade-in 0.9s var(--ease-premium) both; }
+.page-in { animation: fade-in 0.45s var(--ease-premium) both; }
