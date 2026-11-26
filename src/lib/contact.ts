@@ -20,7 +20,7 @@ export function telUrl(): string {
 }
 
 /** Lien vers le formulaire de contact prérempli (type de demande, bien, service). */
-export function contactFormUrl(params: { type?: 'renseignement' | 'visite' | 'estimation' | 'gestion' | 'autre'; bien?: string; service?: string }) {
+export function contactFormUrl(params: { type?: 'renseignement' | 'visite' | 'estimation' | 'gestion' | 'projet' | 'autre'; bien?: string; service?: string }) {
   const search = new URLSearchParams()
   if (params.type) search.set('demande', params.type)
   if (params.bien) search.set('bien', params.bien)

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { CalendarCheck, MapPin, MessageCircleQuestion, Phone } from 'lucide-react'
+import { CalendarCheck, MessageCircleQuestion, Phone } from 'lucide-react'
 import { business } from '@/config/business'
 import { PageHero } from '@/components/layout/PageHero'
 import { ContactForm } from '@/components/contact/ContactForm'
+import { BusinessDetails } from '@/components/contact/BusinessDetails'
 import { ContactLink } from '@/components/contact/ContactLink'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { messages } from '@/lib/contact'
@@ -70,20 +71,8 @@ export default function ContactPage() {
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-6 lg:col-span-4">
             <h2 className="text-3xl font-semibold">Coordonnées</h2>
-            <dl className="flex flex-col gap-5 text-[0.95rem]">
-              <div>
-                <dt className="kicker text-muted">Téléphone</dt>
-                <dd className="mt-1 font-semibold">{business.phone.display}</dd>
-              </div>
-              <div>
-                <dt className="kicker text-muted">Localisation</dt>
-                <dd className="mt-1 inline-flex items-center gap-2 font-semibold"><MapPin className="size-4 text-brand" aria-hidden="true" />{business.locationLabel}</dd>
-              </div>
-              <div>
-                <dt className="kicker text-muted">Adresse, horaires, e-mail</dt>
-                <dd className="mt-1 text-muted">Non communiqués à ce jour — à confirmer par l’entreprise.</dd>
-              </div>
-            </dl>
+            <BusinessDetails />
+            <p className="text-sm text-muted">E-mail et adresse postale : non communiqués à ce jour.</p>
             <p className="rounded-2xl bg-white p-5 text-sm leading-relaxed text-muted">
               Coordonnées issues d’informations publiques recensées. Elles sont centralisées dans un fichier de configuration et
               doivent être confirmées avant toute publication officielle.

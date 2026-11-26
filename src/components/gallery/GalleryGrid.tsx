@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { AnimatePresence, m } from 'motion/react'
 import { Expand } from 'lucide-react'
 import type { GalleryCategory, GalleryItem } from '@/types'
 import { galleryCategories } from '@/data/gallery'
@@ -38,17 +37,9 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{visible.length} illustrations affichées</p>
-      <ul className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
-        <AnimatePresence initial={false}>
+      <ul key={category ?? 'tout'} className="page-in mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
           {visible.map((item, i) => (
-            <m.li
-              key={item.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="mb-5 break-inside-avoid"
-            >
+            <li key={item.id} className="mb-5 break-inside-avoid">
               <button type="button" onClick={() => setIndex(i)} className="group block w-full text-left">
                 <span className={`relative block overflow-hidden rounded-2xl bg-line ${i % 3 === 1 ? 'aspect-[3/4]' : i % 3 === 2 ? 'aspect-square' : 'aspect-[4/3]'}`}>
                   <Picture
@@ -67,9 +58,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   <span className="text-xs text-muted">{galleryCategories.find((c) => c.id === item.category)?.label}</span>
                 </span>
               </button>
-            </m.li>
+            </li>
           ))}
-        </AnimatePresence>
       </ul>
       <Lightbox
         images={visible.map((v) => v.image)}

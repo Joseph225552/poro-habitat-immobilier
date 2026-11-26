@@ -40,18 +40,39 @@ export type Property = {
   status: 'demonstration'
 }
 
+/** Univers de services (5 grands domaines d'activité). */
 export type Service = {
   slug: string
+  /** Numéro d'ordre affiché (01 à 05). */
+  number: string
   title: string
   shortTitle: string
   kicker: string
+  /** Accroche éditoriale. */
+  headline: string
   summary: string
   description: string
-  points: string[]
+  /** Activités recensées pour cet univers (à confirmer). */
+  activities: string[]
   image: ImageAsset
+  /** Visuels complémentaires de la section. */
+  gallery: ImageAsset[]
+  /** Illustration vectorielle affichée dans la section. */
+  illustration?: 'plan-villa' | 'plan-lotissement' | 'dossier-etude'
+  /** Activité rattachée présentée à part, sous réserve (ex. travaux publics). */
+  extension?: { title: string; text: string; image: ImageAsset; caveat: string }
 }
 
-export type GalleryCategory = 'architecture' | 'villas' | 'maisons' | 'construction' | 'rehabilitation' | 'amenagement'
+export type GalleryCategory =
+  | 'architecture'
+  | 'villas'
+  | 'maisons'
+  | 'foncier'
+  | 'construction'
+  | 'travaux-publics'
+  | 'rehabilitation'
+  | 'amenagement'
+  | 'plans'
 
 export type GalleryItem = {
   id: string

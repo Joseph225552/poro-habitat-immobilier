@@ -213,6 +213,30 @@ await check('mentions de démonstration visibles', async () => {
   await page.close()
 })
 
+await check('services : 5 univers, demandes d’informations et travaux publics sous réserve', async () => {
+  const page = await newPage([1440, 900])
+  await page.goto(BASE + '/services')
+  for (const id of ['immobilier', 'foncier', 'gestion', 'construction', 'etudes-projets']) {
+    assert.equal(await page.locator(`section#${id}`).count(), 1, id)
+  }
+  assert.equal(await page.getByRole('link', { name: 'Demander des informations' }).count(), 5)
+  await page.getByText('Périmètre exact à confirmer par l’entreprise.').waitFor()
+  await page.locator('section#foncier').getByRole('link', { name: 'Demander des informations' }).click()
+  await page.waitForURL(/service=foncier/)
+  await page.waitForFunction(() => /Foncier/.test(document.querySelector('#contact-message')?.value ?? ''), null, { timeout: 10000 })
+  await page.close()
+})
+
+await check('contact : adresse cartographique et horaires signalés comme à confirmer', async () => {
+  const page = await newPage()
+  await page.goto(BASE + '/contact')
+  const maps = await page.getByRole('link', { name: /Ouvrir dans Google Maps/ }).getAttribute('href')
+  assert.match(maps, /google\.com\/maps\/search\/\?api=1&query=C9PC%2B293/)
+  await page.getByText('C9PC+293, Korhogo').first().waitFor()
+  assert.ok(await page.getByText(/à confirmer — les informations concernant le lundi divergent/).isVisible())
+  await page.close()
+})
+
 await check('page 404', async () => {
   const page = await newPage()
   const res = await page.goto(BASE + '/page-inexistante')

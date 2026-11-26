@@ -16,7 +16,8 @@ export function ServicesShowcase() {
     <section aria-labelledby="services-title" className="container-site py-20 sm:py-28">
       <SectionHeading
         kicker="Nos services"
-        title={<span id="services-title">Un accompagnement sur tout le parcours immobilier.</span>}
+        title={<span id="services-title">Cinq univers, de l’immobilier au chantier.</span>}
+        intro="Immobilier, foncier, gestion, construction, études et projets : une entreprise qui ne se limite pas à un catalogue de maisons."
       />
       <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
         <ol className="flex flex-col lg:col-span-6">
@@ -63,7 +64,7 @@ export function ServicesShowcase() {
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
               <p className="kicker text-white/70">{current.kicker}</p>
               <p className="mt-2 font-display text-2xl font-semibold">{current.shortTitle}</p>
-              <p className="mt-3 text-[0.7rem] text-white/60">Illustration conceptuelle 3D</p>
+              <p className="mt-3 text-[0.7rem] text-white/60">{current.image.src.includes('/plans/') ? 'Plan illustratif' : 'Illustration conceptuelle 3D'}</p>
             </div>
           </div>
         </div>

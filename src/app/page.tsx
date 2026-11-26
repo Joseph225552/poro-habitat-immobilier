@@ -6,7 +6,7 @@ import { FeaturedProperties } from '@/components/home/FeaturedProperties'
 import { ServicesShowcase } from '@/components/home/ServicesShowcase'
 import { Experience3D } from '@/components/home/Experience3D'
 import { LandFocus } from '@/components/home/LandFocus'
-import { Approach } from '@/components/home/Approach'
+import { ProjectJourney } from '@/components/services/ProjectJourney'
 import { RealisationsTeaser } from '@/components/home/RealisationsTeaser'
 import { CtaBand } from '@/components/home/CtaBand'
 import { site } from '@/config/site'
@@ -28,7 +28,7 @@ export default function HomePage() {
       <ServicesShowcase />
       <Experience3D />
       <LandFocus />
-      <Approach />
+      <ProjectJourney tone="light" />
       <RealisationsTeaser />
       <CtaBand />
     </>

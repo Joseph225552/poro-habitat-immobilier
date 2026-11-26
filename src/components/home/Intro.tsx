@@ -17,18 +17,22 @@ export function Intro() {
         </Reveal>
         <Reveal delay={0.15} className="flex flex-col gap-8 lg:col-span-5 lg:pt-14">
           <p className="text-lg leading-relaxed text-muted">
-            {business.name} intervient dans la région du {business.region} sur l’ensemble du parcours immobilier : trouver un
-            logement ou un local, acheter ou vendre un terrain, confier la gestion d’un bien, construire ou réhabiliter.
+            {business.name} intervient dans la région du {business.region} dans plusieurs domaines liés à l’immobilier, au
+            foncier et aux projets de construction : location, vente, terrains, gestion, construction et génie civil, études,
+            plans et devis.
           </p>
-          <ul className="grid grid-cols-1 gap-x-6 gap-y-3 text-[0.95rem] text-anthracite sm:grid-cols-2">
-            {business.activities.slice(0, 10).map((activity) => (
-              <li key={activity} className="flex items-start gap-3">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-4 text-[0.95rem] text-anthracite sm:grid-cols-2">
+            {business.activityGroups.map((group) => (
+              <li key={group.id} className="flex items-start gap-3">
                 <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-brand" />
-                {activity}
+                <span>
+                  <span className="block font-semibold text-ink">{group.title}</span>
+                  <span className="text-sm text-muted">{group.items.slice(0, 3).join(' · ')}</span>
+                </span>
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted">Activités issues d’informations publiques, à confirmer par l’entreprise.</p>
+          <p className="text-xs text-muted">Domaines issus d’informations publiques, à confirmer par l’entreprise.</p>
         </Reveal>
       </div>
     </section>

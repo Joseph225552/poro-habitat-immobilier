@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { MapPin, Phone } from 'lucide-react'
+import { Clock, MapPin, Phone } from 'lucide-react'
 import { business, demoNotice } from '@/config/business'
 import { mainNav } from '@/config/site'
 import { services } from '@/data/services'
@@ -19,8 +19,8 @@ export function Footer() {
             <Logo height={84} />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-white/70">
-            {business.name} accompagne la location, la vente, la gestion et les projets immobiliers à {business.city}, au
-            cœur de la région du {business.region}.
+            {business.name} intervient à {business.city}, dans la région du {business.region}, dans l’immobilier, le foncier,
+            la gestion, la construction et les études de projets.
           </p>
           <div className="flex flex-wrap gap-3">
             <ContactLink
@@ -55,12 +55,12 @@ export function Footer() {
         </nav>
 
         <div className="md:col-span-4 lg:col-span-3">
-          <h2 className="kicker mb-5 text-white/50">Services</h2>
+          <h2 className="kicker mb-5 text-white/50">Nos univers</h2>
           <ul className="flex flex-col gap-3 text-sm">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/services#${service.slug}`} className="text-white/80 transition-colors hover:text-white">
-                  {service.title}
+                  {service.title} <span className="text-white/60">— {service.kicker.toLowerCase()}</span>
                 </Link>
               </li>
             ))}
@@ -78,7 +78,20 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-              <span>{business.locationLabel}</span>
+              <span>
+                {business.locationLabel}
+                <br />
+                <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-white/60 underline-offset-2 hover:text-white hover:underline">
+                  {business.plusCode}
+                </a>
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Clock className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+              <span>
+                {business.openingHours.published}
+                <span className="block text-xs text-white/50">Horaires à confirmer</span>
+              </span>
             </li>
           </ul>
           <p className="mt-5 text-xs leading-relaxed text-white/50">

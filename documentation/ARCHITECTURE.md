@@ -29,6 +29,8 @@ poro-habitat/
 │  │  ├─ gallery/             Lightbox (plein écran), GalleryGrid
 │  │  ├─ contact/             ContactLink (WhatsApp / appel), ContactForm
 │  │  ├─ three/               VillaExperience (chargement paresseux, repli image)
+│  │  ├─ services/            ProjectJourney (« De l’étude au chantier »)
+│  │  ├─ illustrations/       PlanVilla, PlanLotissement, DevisSheet (SVG)
 │  │  ├─ animations/          Reveal, MotionProvider
 │  │  ├─ seo/                 JsonLd (désactivé tant que les coordonnées ne sont pas confirmées)
 │  │  └─ ui/                  Button, Picture (srcset WebP), DemoTag, SectionHeading, WhatsAppIcon
@@ -53,9 +55,10 @@ poro-habitat/
 
 Les banques d’images libres n’étant pas accessibles depuis l’environnement de développement, **tous les
 visuels sont des rendus 3D originaux** produits par `scripts/render/` à partir des scènes de `src/lib/three/`
-(villa, maisons, immeuble, commerces, terrains en latérite, chantier, intérieurs, quartier). Ils sont donc
+(villa, maisons, immeuble, commerces, terrains en latérite, lotissement, chantier, voirie, intérieurs, quartier). Ils sont donc
 libres de droits et identifiés comme « Illustration conceptuelle 3D ». Chaque image existe en 4 largeurs WebP
-(480 → 1920 px), servies via `srcset`.
+(480 → 1920 px), servies via `srcset`. Les plans sont des composants SVG (nets à toute taille), également
+rastérisés en WebP par `scripts/render/plans.mjs` pour les galeries.
 
 La vidéo d’accueil (travelling en boucle de 10 s, sans son) existe en version paysage (1,1 Mo) et portrait
 (0,8 Mo). Elle n’est chargée que si le visiteur n’a pas demandé de mouvement réduit, n’est pas en mode

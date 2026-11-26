@@ -46,4 +46,9 @@ export const shots = [
   { name: 'services/amenagement', scene: 'courtyard', time: 'golden', position: [1.5, 8, 17.5], target: [0, 0, -3], fov: 50, width: W, height: H },
   { name: 'services/amenagement-soir', scene: 'courtyard', time: 'dusk', position: [-1, 1.7, 13.5], target: [0, 1.2, -6], fov: 55, width: W, height: H },
   { name: 'services/quartier', scene: 'neighborhood', time: 'golden', position: [70, 55, 90], target: [0, 0, 10], fov: 40, width: W, height: H, shadowRadius: 110 },
+  // — Foncier et travaux publics (ajout)
+  { name: 'services/lotissement-aerial', scene: 'subdivision', ground: 'laterite', time: 'golden', position: [70, 48, 78], target: [0, 0, 4], fov: 42, width: W, height: H, shadowRadius: 80 },
+  { name: 'services/lotissement-voie', scene: 'subdivision', ground: 'laterite', time: 'morning', position: [-56, 2.2, 67], target: [-10, 1, 10], fov: 52, width: W, height: H, shadowRadius: 70 },
+  { name: 'services/travaux-publics', scene: 'roadworks', ground: 'laterite', time: 'golden', position: [22, 3, 12], target: [-2, 0.6, -1], fov: 50, width: W, height: H },
+  { name: 'services/travaux-publics-aerial', scene: 'roadworks', ground: 'laterite', time: 'morning', position: [-30, 24, 30], target: [2, 0, 0], fov: 42, width: W, height: H, shadowRadius: 50 },
 ]

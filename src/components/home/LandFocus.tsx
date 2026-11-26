@@ -36,8 +36,8 @@ export function LandFocus() {
             <ButtonLink href="/biens?type=terrain#resultats" icon={<ArrowRight className="size-4" aria-hidden="true" />}>
               Voir les terrains
             </ButtonLink>
-            <ButtonLink href="/services#terrains" variant="outline">
-              Le service terrains
+            <ButtonLink href="/services#foncier" variant="outline">
+              L’univers foncier
             </ButtonLink>
           </div>
         </Reveal>

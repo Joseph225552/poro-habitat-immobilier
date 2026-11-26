@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import { ArrowRight, Compass, Eye, Handshake, MapPin, MessagesSquare, ShieldCheck } from 'lucide-react'
-import { business, demoNotice } from '@/config/business'
+import { ArrowRight, Compass, Eye, Handshake, MessagesSquare, ShieldCheck } from 'lucide-react'
+import { activitiesNotice, business, demoNotice } from '@/config/business'
+import { BusinessDetails } from '@/components/contact/BusinessDetails'
 import { services } from '@/data/services'
 import { PageHero } from '@/components/layout/PageHero'
 import { Picture } from '@/components/ui/Picture'
@@ -44,21 +45,35 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-5">
             <p className="kicker text-brand">01 — Présentation générale</p>
             <h2 id="presentation" className="mt-4 text-3xl leading-tight font-semibold sm:text-4xl">
-              Location, vente, gestion et projets immobiliers.
+              Immobilier, foncier, construction et études de projets.
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-5 text-lg leading-relaxed text-muted lg:col-span-7">
             <p>
-              Les informations publiques recensées présentent {business.name} comme une entreprise active dans la location
-              immobilière, l’achat et la vente de terrains, la location de maisons, de magasins et de locaux commerciaux,
-              ainsi que dans la gestion, le conseil et l’évaluation immobilière.
+              Les informations publiques recensées présentent {business.name} comme une entreprise du secteur immobilier
+              implantée à {business.city}, dont les activités s’étendent au foncier, à la gestion, à la construction et au
+              génie civil, ainsi qu’aux études de projets : plans, devis, conseil et évaluation.
             </p>
             <p>
-              Ses activités mentionnent également la construction, la réhabilitation, l’aménagement et l’accompagnement de
-              projets immobiliers.
+              Une activité de travaux publics est également mentionnée ; son périmètre exact reste à confirmer. Selon les
+              projets, certaines prestations peuvent être coordonnées avec d’autres intervenants.
             </p>
           </Reveal>
         </div>
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {business.activityGroups.map((group, i) => (
+            <Reveal as="li" key={group.id} delay={i * 0.05} className="rounded-2xl border border-line bg-white p-6">
+              <p className="font-display text-sm font-bold text-brand">{String.fromCharCode(65 + i)}</p>
+              <h3 className="mt-2 text-lg font-semibold">{group.title}</h3>
+              <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs text-muted">{activitiesNotice}</p>
       </section>
 
       <section aria-label="Vision et mission" className="bg-ink py-20 text-white sm:py-28">
@@ -67,8 +82,8 @@ export default function AboutPage() {
             <p className="kicker text-white/60">02 — Vision</p>
             <h2 className="text-3xl font-semibold">Rendre l’immobilier plus lisible.</h2>
             <p className="leading-relaxed text-white/75">
-              Permettre à chacun — particulier, famille, commerçant ou investisseur — de trouver un lieu adapté à son projet
-              à Korhogo, avec des informations claires et un interlocuteur identifié.
+              Permettre à chacun — particulier, famille, commerçant, propriétaire ou investisseur — de mener son projet à
+              Korhogo, du terrain au bien achevé, avec des informations claires et un interlocuteur identifié.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-4 bg-ink p-8 sm:p-12">
@@ -76,7 +91,7 @@ export default function AboutPage() {
             <h2 className="text-3xl font-semibold">Accompagner chaque étape.</h2>
             <p className="leading-relaxed text-white/75">
               Mettre en relation, présenter, conseiller et suivre : du premier échange jusqu’à l’aboutissement du projet,
-              qu’il s’agisse de louer, d’acheter, de vendre, de gérer ou de construire.
+              qu’il s’agisse de louer, d’acheter, de vendre, de gérer, d’aménager, d’étudier ou de construire.
             </p>
           </Reveal>
         </div>
@@ -134,9 +149,9 @@ export default function AboutPage() {
           <Reveal>
             <p className="kicker text-brand">07 — Contact</p>
             <h2 id="apropos-contact" className="mt-4 text-3xl font-semibold sm:text-4xl">Rencontrer l’agence</h2>
-            <p className="mt-4 inline-flex items-center gap-2 text-muted">
-              <MapPin className="size-4 text-brand" aria-hidden="true" /> {business.locationLabel}
-            </p>
+            <div className="mt-6">
+              <BusinessDetails />
+            </div>
             <div className="mt-8">
               <ButtonLink href="/contact" icon={<ArrowRight className="size-4" aria-hidden="true" />}>Nous contacter</ButtonLink>
             </div>

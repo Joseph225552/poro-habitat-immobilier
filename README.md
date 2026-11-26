@@ -4,8 +4,9 @@
 > Les biens, prix, surfaces, quartiers et visuels sont illustratifs. Coordonnées et activités issues
 > d’informations publiques, **à confirmer** par l’entreprise avant toute publication officielle.
 
-Site immobilier premium pour une agence de Korhogo (Côte d’Ivoire) : accueil cinématique avec vidéo,
-moteur de recherche, catalogue filtrable, fiches détaillées avec galerie plein écran, services,
+Plateforme premium pour une entreprise de Korhogo (Côte d’Ivoire) active dans l’immobilier, le foncier, la gestion,
+la construction et les études de projets : accueil cinématique avec vidéo, moteur de recherche, catalogue filtrable,
+fiches détaillées avec galerie plein écran, cinq univers de services, plans illustratifs,
 galerie de réalisations (illustrations), page À propos, contact (WhatsApp, appel, formulaire de démonstration)
 et une expérience 3D interactive d’une villa.
 
@@ -36,11 +37,12 @@ npm start            # sert out/ sur http://localhost:3000 (comme Cloudflare Pag
 
 | Élément | Fichier |
 | --- | --- |
-| Téléphone, WhatsApp, activation des liens réels, réseaux sociaux | `src/config/business.ts` |
+| Téléphone, WhatsApp, adresse cartographique, horaires, activités, activation des liens réels | `src/config/business.ts` |
 | Logo (remplacement par une version HD) | `public/images/brand/` + `src/config/brand.ts` |
 | URL du site, indexation | `.env` (voir `.env.example`), `src/config/site.ts` |
 | Biens | `src/data/properties.ts` (+ images dans `public/images/properties/`) |
-| Services | `src/data/services.ts` |
+| Cinq univers de services | `src/data/services.ts` |
+| Plans illustratifs (SVG) | `src/components/illustrations/` (`node scripts/render/plans.mjs` pour les versions WebP) |
 | Galerie « Nos réalisations » | `src/data/gallery.ts` |
 | Couleurs, typographies | `src/app/globals.css` (`@theme`) |
 
@@ -54,6 +56,7 @@ for w in 480 828 1280 1920; do convert photo.jpg -resize ${w}x -quality 80 publi
 ## Documentation
 
 - [`documentation/PROJECT-REPORT.md`](documentation/PROJECT-REPORT.md) — rapport de livraison, tests, limites, éléments à confirmer
+- [`documentation/INFORMATIONS-ENTREPRISE.md`](documentation/INFORMATIONS-ENTREPRISE.md) — informations publiques retrouvées, à confirmer, et contenus fictifs
 - [`documentation/ARCHITECTURE.md`](documentation/ARCHITECTURE.md) — architecture et choix techniques
 - [`documentation/DEPLOIEMENT.md`](documentation/DEPLOIEMENT.md) — publication sur Cloudflare Pages, pas à pas
 - `documentation/captures/` — captures d’écran (ordinateur 1440 px et mobile 390 px)

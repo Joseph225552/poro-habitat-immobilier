@@ -1,11 +1,12 @@
 /** Validation du formulaire de contact (pure, testée unitairement). Aucune donnée n'est stockée. */
-export type RequestType = 'renseignement' | 'visite' | 'estimation' | 'gestion' | 'autre'
+export type RequestType = 'renseignement' | 'visite' | 'estimation' | 'gestion' | 'projet' | 'autre'
 
 export const requestTypes: { value: RequestType; label: string }[] = [
   { value: 'renseignement', label: 'Demande de renseignements' },
   { value: 'visite', label: 'Demande de visite' },
   { value: 'estimation', label: 'Estimation / évaluation d’un bien' },
   { value: 'gestion', label: 'Gestion d’un bien' },
+  { value: 'projet', label: 'Projet foncier, de construction ou d’étude (plans, devis)' },
   { value: 'autre', label: 'Autre demande' },
 ]
 

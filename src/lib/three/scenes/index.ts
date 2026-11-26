@@ -7,6 +7,7 @@ import { buildShops, buildCornerOffice } from './commercial'
 import { buildLand } from './land'
 import { buildConstruction } from './construction'
 import { buildInterior, buildCourtyard, buildNeighborhood } from './interior'
+import { buildRoadworks, buildSubdivision } from './land-projects'
 
 type Builder = (m: Materials, opts: Record<string, unknown>) => THREE.Group
 
@@ -22,6 +23,8 @@ const builders = {
   interior: (m, o) => buildInterior(m, o),
   courtyard: (m, o) => buildCourtyard(m, o),
   neighborhood: (m) => buildNeighborhood(m),
+  subdivision: (m) => buildSubdivision(m),
+  roadworks: (m) => buildRoadworks(m),
 } satisfies Record<string, Builder>
 
 export type SceneId = keyof typeof builders

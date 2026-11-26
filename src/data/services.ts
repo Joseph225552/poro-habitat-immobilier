@@ -1,77 +1,113 @@
 import type { Service } from '../types'
 
 /**
- * Services recensés publiquement pour Poro Habitat Immobilier (à confirmer).
- * Les textes décrivent la nature de chaque activité sans promesse de résultat,
- * garantie, certification ou chiffre non vérifié.
+ * Les cinq univers d'activité de Poro Habitat Immobilier.
+ * Contenus fondés sur des informations PUBLIQUES, À CONFIRMER par l'entreprise.
+ * Aucune modalité contractuelle, garantie, certification ou référence n'est inventée,
+ * et rien n'indique que chaque prestation est réalisée directement par l'agence.
+ * Tous les visuels sont des illustrations conceptuelles (rendus 3D et plans de démonstration).
  */
 const img = (path: string, alt: string) => ({ src: `/images/${path}`, alt, ratio: 16 / 9 })
 
 export const services: Service[] = [
   {
-    slug: 'location',
-    title: 'Location immobilière',
-    shortTitle: 'Location',
-    kicker: 'Maisons · Appartements · Magasins · Locaux',
-    summary: 'Un accompagnement dans la recherche d’un logement ou d’un local adapté à votre usage et à votre budget.',
+    slug: 'immobilier',
+    number: '01',
+    title: 'Immobilier',
+    shortTitle: 'Immobilier',
+    kicker: 'Achat · Vente · Location',
+    headline: 'Trouver, louer, acheter ou vendre un bien à Korhogo.',
+    summary: 'Location de maisons et de magasins, achat et vente de biens et de terrains, accompagnement à chaque étape.',
     description:
-      "Que vous cherchiez une maison familiale, un appartement, un magasin ou un local professionnel à Korhogo, l'agence peut vous aider à préciser votre besoin, à identifier des biens correspondants et à organiser les visites.",
-    points: ['Définition du besoin et du budget', 'Sélection de biens correspondants', 'Organisation des visites', 'Accompagnement jusqu’à l’entrée dans les lieux'],
-    image: img('properties/maison-familiale-front', 'Rendu 3D illustratif : maison familiale avec véranda'),
-  },
-  {
-    slug: 'vente-acquisition',
-    title: 'Vente et acquisition',
-    shortTitle: 'Vente & achat',
-    kicker: 'Acheter · Vendre',
-    summary: 'Des possibilités d’achat et de vente de biens immobiliers, présentées avec clarté.',
-    description:
-      "Pour un projet d'acquisition comme pour la mise en vente d'un bien, l'agence peut accompagner les différentes étapes : présentation du bien, mise en relation, visites et suivi des échanges entre les parties.",
-    points: ['Présentation et mise en valeur du bien', 'Mise en relation acheteurs / vendeurs', 'Organisation des visites', 'Suivi des étapes de la transaction'],
+      "Particuliers, familles, commerçants ou investisseurs : l'agence présente des biens à louer ou à vendre et accompagne la recherche, les visites et les échanges entre les parties, jusqu'à l'aboutissement du projet.",
+    activities: ['Location de maisons', 'Location de magasins', 'Vente de biens immobiliers', 'Achat de biens immobiliers', 'Vente et achat de terrains', 'Accompagnement immobilier'],
     image: img('architecture/villa-side', 'Rendu 3D illustratif : villa contemporaine vue de côté'),
+    gallery: [
+      img('properties/maison-familiale-front', 'Rendu 3D illustratif : maison familiale avec véranda'),
+      img('properties/magasins-rue', 'Rendu 3D illustratif : rangée de magasins avec auvent'),
+      img('properties/appartements-front', 'Rendu 3D illustratif : résidence à balcons'),
+    ],
   },
   {
-    slug: 'terrains',
-    title: 'Achat et vente de terrains',
-    shortTitle: 'Terrains',
-    kicker: 'Parcelles · Lotissements',
-    summary: 'L’acquisition d’un terrain est souvent la première pierre d’un projet : elle mérite méthode et vérifications.',
+    slug: 'foncier',
+    number: '02',
+    title: 'Foncier',
+    shortTitle: 'Foncier',
+    kicker: 'Terrains · Aménagement foncier',
+    headline: 'Le terrain, première pierre de tout projet.',
+    summary: 'Vente et achat de terrains, aménagement foncier, accompagnement et présentation de projets d’aménagement.',
     description:
-      "L'agence intervient dans l'achat et la vente de terrains. Avant toute transaction, l'examen de la situation de la parcelle (bornage, accès, documents) est une étape essentielle que l'agence peut vous aider à organiser.",
-    points: ['Recherche de parcelles selon le projet', 'Visite et repérage sur site', 'Point sur les documents à vérifier', 'Accompagnement jusqu’à la signature'],
-    image: img('properties/terrain-residentiel-aerial', 'Rendu 3D illustratif : parcelle bornée en latérite'),
+      "Acquérir une parcelle, valoriser un terrain ou présenter un projet d'aménagement suppose de connaître la situation du foncier : accès, bornage, voiries, documents. L'agence intervient dans ces domaines ; les vérifications administratives et foncières restent indispensables avant toute transaction.",
+    activities: ['Vente et achat de terrains', 'Aménagement foncier', 'Accompagnement de projets fonciers', 'Présentation de projets d’aménagement'],
+    image: img('services/lotissement-aerial', 'Rendu 3D illustratif : lotissement en latérite avec lots bornés, vue aérienne'),
+    gallery: [
+      img('properties/terrain-residentiel-aerial', 'Rendu 3D illustratif : parcelle bornée'),
+      img('services/lotissement-voie', 'Rendu 3D illustratif : voie principale bordant un lotissement'),
+      img('plans/plan-lotissement', 'Plan de lotissement illustratif avec lots numérotés et bornes'),
+    ],
+    illustration: 'plan-lotissement',
   },
   {
     slug: 'gestion',
-    title: 'Gestion immobilière',
+    number: '03',
+    title: 'Gestion',
     shortTitle: 'Gestion',
-    kicker: 'Propriétaires bailleurs',
-    summary: 'Confier la gestion d’un bien pour gagner du temps et suivre sa location sereinement.',
+    kicker: 'Propriétaires · Locataires · Acquéreurs',
+    headline: 'Confier un bien et en suivre la vie, sereinement.',
+    summary: 'Gestion de biens, accompagnement des propriétaires, suivi immobilier, accompagnement des locataires et acquéreurs.',
     description:
-      "Les propriétaires peuvent être accompagnés dans la gestion de leurs biens : recherche de locataires, état des lieux, suivi de la relation locative et coordination de petits travaux. Le contenu exact de la prestation est à définir avec l'agence.",
-    points: ['Recherche et sélection de locataires', 'États des lieux', 'Suivi de la relation locative', 'Coordination de l’entretien'],
-    image: img('properties/appartements-front', 'Rendu 3D illustratif : petite résidence de quatre niveaux'),
+      "La gestion immobilière permet aux propriétaires de déléguer le suivi de leurs biens et aux locataires comme aux acquéreurs de disposer d'un interlocuteur identifié. Le contenu exact des prestations et leurs modalités sont à définir directement avec l'agence.",
+    activities: ['Gestion de biens', 'Accompagnement des propriétaires', 'Suivi immobilier', 'Accompagnement des locataires et acquéreurs'],
+    image: img('properties/appartements-angle', 'Rendu 3D illustratif : résidence contemporaine vue en angle'),
+    gallery: [
+      img('properties/local-angle', 'Rendu 3D illustratif : bâtiment d’angle à rez-de-chaussée vitré'),
+      img('properties/interieur-salon', 'Rendu 3D illustratif : séjour lumineux'),
+    ],
   },
   {
-    slug: 'construction-rehabilitation',
-    title: 'Construction, réhabilitation et aménagement',
+    slug: 'construction',
+    number: '04',
+    title: 'Construction',
     shortTitle: 'Construction',
-    kicker: 'Construire · Rénover · Aménager',
-    summary: 'De la construction neuve à la remise en état d’un bien existant, jusqu’à l’aménagement des espaces extérieurs.',
+    kicker: 'Construction · Génie civil · Réhabilitation',
+    headline: 'Bâtir, consolider, redonner vie aux bâtiments.',
+    summary: 'Construction, génie civil, réhabilitation et suivi de projets.',
     description:
-      "L'agence mentionne parmi ses activités la construction, la réhabilitation et l'aménagement. Ces prestations peuvent accompagner un projet depuis le terrain jusqu'à la livraison, ou redonner de la valeur à un bâtiment existant.",
-    points: ['Accompagnement de projets de construction', 'Réhabilitation de bâtiments existants', 'Aménagement intérieur et extérieur', 'Suivi de projets immobiliers'],
-    image: img('services/construction', 'Rendu 3D illustratif : chantier de construction en cours'),
+      "Les activités recensées couvrent la construction neuve, le génie civil, la réhabilitation de bâtiments existants et le suivi de projets. Selon la nature et l'ampleur d'un chantier, l'intervention de l'agence et des autres professionnels concernés est à préciser avec elle.",
+    activities: ['Construction', 'Génie civil', 'Réhabilitation', 'Suivi de projets'],
+    image: img('services/construction', 'Rendu 3D illustratif : chantier de construction R+1'),
+    gallery: [
+      img('services/construction-aerial', 'Rendu 3D illustratif : chantier vu du ciel'),
+      img('services/rehabilitation', 'Rendu 3D illustratif : maison en cours de réhabilitation'),
+      img('services/amenagement', 'Rendu 3D illustratif : cour aménagée avec bassin'),
+    ],
+    extension: {
+      title: 'Travaux publics',
+      text: "Des informations publiques mentionnent également une activité de travaux publics (voirie, réseaux, ouvrages). Elle est présentée ici à titre indicatif.",
+      caveat: 'Périmètre exact à confirmer par l’entreprise.',
+      image: img('services/travaux-publics', 'Rendu 3D illustratif : chantier de voirie avec compacteur et balisage'),
+    },
   },
   {
-    slug: 'conseil-evaluation',
-    title: 'Conseil et évaluation',
-    shortTitle: 'Conseil',
-    kicker: 'Décider en connaissance de cause',
-    summary: 'Un regard professionnel pour estimer un bien ou orienter un projet immobilier.',
+    slug: 'etudes-projets',
+    number: '05',
+    title: 'Études et projets',
+    shortTitle: 'Études & projets',
+    kicker: 'Plans · Devis · Conseil · Suivi',
+    headline: 'Préparer un projet avant de l’engager.',
+    summary: 'Élaboration de plans, préparation de devis, conseil immobilier, évaluation et accompagnement technique.',
     description:
-      "Avant d'acheter, de vendre, de louer ou d'investir, un avis éclairé aide à décider. L'agence propose des services de conseil immobilier et d'évaluation, dont les modalités sont à préciser directement avec elle.",
-    points: ['Évaluation de biens immobiliers', 'Conseil avant achat ou vente', 'Orientation de projets d’investissement', 'Accompagnement des démarches'],
-    image: img('services/quartier', 'Rendu 3D illustratif : vue aérienne d’un quartier résidentiel'),
+      "Avant de construire, d'acheter ou d'investir, un projet gagne à être étudié : plans, estimation des travaux, évaluation d'un bien, conseil sur les options possibles. L'agence mentionne ces services d'études et d'accompagnement technique, dont les modalités sont à préciser avec elle.",
+    activities: ['Élaboration de plans', 'Préparation de devis', 'Conseil immobilier', 'Évaluation', 'Accompagnement technique', 'Suivi de projets'],
+    image: img('plans/plan-villa', 'Plan de principe illustratif d’une villa avec terrasse et bassin'),
+    gallery: [
+      img('plans/dossier-etude', 'Illustration d’un dossier d’étude et de devis, sans données réelles'),
+      img('services/quartier', 'Rendu 3D illustratif : vue aérienne d’un quartier résidentiel'),
+      img('properties/interieur-bureaux', 'Rendu 3D illustratif : plateau de bureaux aménagé'),
+    ],
   },
 ]
+
+export function getService(slug: string) {
+  return services.find((s) => s.slug === slug)
+}

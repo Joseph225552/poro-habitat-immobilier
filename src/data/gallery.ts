@@ -12,9 +12,12 @@ export const galleryCategories: { id: GalleryCategory; label: string }[] = [
   { id: 'architecture', label: 'Architecture' },
   { id: 'villas', label: 'Villas' },
   { id: 'maisons', label: 'Maisons' },
+  { id: 'foncier', label: 'Foncier' },
   { id: 'construction', label: 'Construction' },
+  { id: 'travaux-publics', label: 'Travaux publics' },
   { id: 'rehabilitation', label: 'Réhabilitation' },
   { id: 'amenagement', label: 'Aménagement' },
+  { id: 'plans', label: 'Plans & études' },
 ]
 
 export const gallery: GalleryItem[] = [
@@ -33,4 +36,20 @@ export const gallery: GalleryItem[] = [
   { id: 'g13', title: 'Duplex et jardin', category: 'maisons', caption: 'Illustration conceptuelle', image: img('properties/villa-duplex-garden', 'Villa duplex et allée de jardin (rendu 3D)') },
   { id: 'g14', title: 'Bâtiment d’angle', category: 'architecture', caption: 'Inspiration architecturale', image: img('properties/local-angle', 'Bâtiment d’angle à rez-de-chaussée vitré (rendu 3D)') },
   { id: 'g15', title: 'Terrasse sous pergola', category: 'amenagement', caption: 'Illustration conceptuelle', image: img('architecture/villa-terrace', 'Terrasse en bois sous pergola (rendu 3D)') },
+  { id: 'g16', title: 'Lotissement tramé', category: 'foncier', caption: 'Illustration conceptuelle', image: img('services/lotissement-aerial', 'Lotissement avec lots bornés et voies en latérite (rendu 3D)') },
+  { id: 'g17', title: 'Plan de lotissement', category: 'plans', caption: 'Plan illustratif', image: img('plans/plan-lotissement', 'Plan de lotissement illustratif, lots numérotés') },
+  { id: 'g18', title: 'Chantier de voirie', category: 'travaux-publics', caption: 'Illustration conceptuelle', image: img('services/travaux-publics', 'Chantier de voirie avec compacteur (rendu 3D)') },
+  { id: 'g19', title: 'Plan de principe d’une villa', category: 'plans', caption: 'Plan illustratif', image: img('plans/plan-villa', 'Plan de principe illustratif d’une villa') },
+  { id: 'g20', title: 'Voie en construction', category: 'travaux-publics', caption: 'Illustration conceptuelle', image: img('services/travaux-publics-aerial', 'Vue aérienne d’une voie en construction (rendu 3D)') },
+  { id: 'g21', title: 'Voie principale et réseaux', category: 'foncier', caption: 'Illustration conceptuelle', image: img('services/lotissement-voie', 'Voie bordant un lotissement avec poteaux électriques (rendu 3D)') },
+  { id: 'g22', title: 'Parcelle bornée', category: 'foncier', caption: 'Illustration conceptuelle', image: img('properties/terrain-residentiel-sol', 'Borne de délimitation sur une parcelle (rendu 3D)') },
+  { id: 'g23', title: 'Dossier d’étude', category: 'plans', caption: 'Illustration', image: img('plans/dossier-etude', 'Dossier d’étude et de devis, sans données réelles') },
+  { id: 'g16', title: 'Lotissement tramé', category: 'foncier', caption: 'Illustration conceptuelle', image: img('services/lotissement-aerial', 'Lotissement avec lots bornés et voies en latérite (rendu 3D)') },
+  { id: 'g17', title: 'Plan de lotissement', category: 'plans', caption: 'Plan illustratif', image: img('plans/plan-lotissement', 'Plan de lotissement illustratif, lots numérotés') },
+  { id: 'g18', title: 'Chantier de voirie', category: 'travaux-publics', caption: 'Illustration conceptuelle', image: img('services/travaux-publics', 'Chantier de voirie avec compacteur (rendu 3D)') },
+  { id: 'g19', title: 'Plan de principe d’une villa', category: 'plans', caption: 'Plan illustratif', image: img('plans/plan-villa', 'Plan de principe illustratif d’une villa') },
+  { id: 'g20', title: 'Voie en construction', category: 'travaux-publics', caption: 'Illustration conceptuelle', image: img('services/travaux-publics-aerial', 'Vue aérienne d’une voie en construction (rendu 3D)') },
+  { id: 'g21', title: 'Voie principale et réseaux', category: 'foncier', caption: 'Illustration conceptuelle', image: img('services/lotissement-voie', 'Voie bordant un lotissement avec poteaux électriques (rendu 3D)') },
+  { id: 'g22', title: 'Parcelle bornée', category: 'foncier', caption: 'Illustration conceptuelle', image: img('properties/terrain-residentiel-sol', 'Borne de délimitation sur une parcelle (rendu 3D)') },
+  { id: 'g23', title: 'Dossier d’étude', category: 'plans', caption: 'Illustration', image: img('plans/dossier-etude', 'Dossier d’étude et de devis, sans données réelles') },
 ]
