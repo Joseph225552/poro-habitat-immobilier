@@ -139,3 +139,17 @@ Pour toute autre erreur, faites une capture d’écran du journal de constructio
    `X-Robots-Tag` de `public/_headers`.
 5. Brancher le formulaire de contact sur un service d’envoi choisi par l’entreprise (non inclus).
 6. Hébergement officiel et nom de domaine : à valider (coûts récurrents) avec le fondateur.
+
+## Option Vercel (depuis l’ordinateur, sans jeton ni ligne de commande)
+
+Le dossier contient un `vercel.json` (en-têtes de sécurité, `noindex`). Le site Poro Habitat doit être un
+**projet Vercel distinct** de celui de l’Imprimerie Top Nord. Prérequis : le dossier `poro-habitat` doit être
+présent sur la branche principale (`main`) du dépôt.
+
+1. <https://vercel.com/new> → **Import** du dépôt `imprimerieTopNord`.
+2. **Project Name** : `poro-habitat-demo`.
+3. **Root Directory** : cliquer sur « Edit » et choisir **`poro-habitat`** (étape indispensable).
+4. **Framework Preset** : Next.js (détecté automatiquement). Ne rien changer aux commandes.
+5. **Environment Variables** : `NEXT_PUBLIC_SITE_URL` = `https://poro-habitat-demo.vercel.app`
+   et `NEXT_PUBLIC_ALLOW_INDEXING` = `false`.
+6. **Deploy**. L’adresse publique s’affiche à la fin (ex. `https://poro-habitat-demo.vercel.app`).
