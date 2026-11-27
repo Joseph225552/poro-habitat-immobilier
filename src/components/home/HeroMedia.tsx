@@ -23,18 +23,22 @@ export function HeroMedia() {
   const [src, setSrc] = useState<string | null>(null)
   const [playing, setPlaying] = useState(false)
   const [paused, setPaused] = useState(false)
+  const pausedByUser = useRef(false)
 
   useEffect(() => {
     if (!canPlayVideo()) return
     const portrait = window.matchMedia('(max-aspect-ratio: 4/5)').matches
-    const load = () => setSrc(portrait ? '/videos/villa-portrait.mp4' : '/videos/villa-paysage.mp4')
+    // Téléphone : variante 540×960 (~340 Ko) ; tablette en portrait : 720×1280 ; sinon paysage 1280×720.
+    const file = !portrait ? 'villa-paysage' : window.innerWidth < 600 ? 'villa-portrait-540' : 'villa-portrait'
+    const load = () => setSrc(`/videos/${file}.mp4`)
     // Écran tactile (téléphone, souvent sur données mobiles) : la vidéo n'est téléchargée qu'à la première
-    // interaction. Ordinateur : légère attente pour laisser la priorité au rendu initial.
+    // interaction, et seulement si l'accueil est encore visible (inutile si le visiteur est déjà descendu).
+    // Ordinateur : légère attente pour laisser la priorité au rendu initial.
     if (window.matchMedia('(pointer: coarse)').matches) {
       const events = ['touchstart', 'scroll', 'pointerdown', 'keydown'] as const
       const onFirst = () => {
         events.forEach((e) => window.removeEventListener(e, onFirst))
-        load()
+        if (window.scrollY < window.innerHeight * 0.6) load()
       }
       events.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }))
       return () => events.forEach((e) => window.removeEventListener(e, onFirst))
@@ -44,8 +48,16 @@ export function HeroMedia() {
   }, [])
 
   useEffect(() => {
-    if (!src || !video.current) return
-    video.current.play().catch(() => setSrc(null))
+    const el = video.current
+    if (!src || !el) return
+    el.play().catch(() => setSrc(null))
+    // Hors écran, la vidéo est mise en pause : économie de batterie et de processeur sur téléphone.
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) el.pause()
+      else if (!pausedByUser.current) void el.play().catch(() => {})
+    })
+    io.observe(el)
+    return () => io.disconnect()
   }, [src])
 
   const toggle = () => {
@@ -53,9 +65,11 @@ export function HeroMedia() {
     if (!el) return
     if (el.paused) {
       void el.play()
+      pausedByUser.current = false
       setPaused(false)
     } else {
       el.pause()
+      pausedByUser.current = true
       setPaused(true)
     }
   }

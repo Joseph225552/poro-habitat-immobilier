@@ -72,7 +72,7 @@ export function Footer() {
           <ul className="flex flex-col gap-4 text-sm text-white/80">
             <li className="flex items-start gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-              <ContactLink kind="phone" className="text-left transition-colors hover:text-white">
+              <ContactLink kind="phone" className="-my-3 inline-flex min-h-11 items-center text-left transition-colors hover:text-white">
                 {business.phone.display}
               </ContactLink>
             </li>

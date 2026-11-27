@@ -30,6 +30,7 @@ npm start            # sert out/ sur http://localhost:3000 (comme Cloudflare Pag
 | `npm run lint` / `npm run typecheck` | Contrôles qualité (ESLint, TypeScript strict) |
 | `npm test` | Tests unitaires (filtres, tri, validation du formulaire) |
 | `npm run test:e2e` | Tests de bout en bout Playwright sur `out/` (après `npm run build`) |
+| `npm run test:mobile` | Audit mobile Android : poids des pages, zones tactiles, textes, 3G lente (après `npm run build`) |
 | `npm run render:visuals` | Régénère les visuels 3D (`public/images`) — optionnel |
 | `node scripts/render/video.mjs` | Régénère les vidéos d’accueil (`public/videos`) — optionnel |
 
@@ -55,6 +56,7 @@ for w in 480 828 1280 1920; do convert photo.jpg -resize ${w}x -quality 80 publi
 
 ## Documentation
 
+- [`documentation/RAPPORT-TEST-MOBILE.md`](documentation/RAPPORT-TEST-MOBILE.md) — test mobile Android, corrections et mesures
 - [`documentation/PROJECT-REPORT.md`](documentation/PROJECT-REPORT.md) — rapport de livraison, tests, limites, éléments à confirmer
 - [`documentation/INFORMATIONS-ENTREPRISE.md`](documentation/INFORMATIONS-ENTREPRISE.md) — informations publiques retrouvées, à confirmer, et contenus fictifs
 - [`documentation/ARCHITECTURE.md`](documentation/ARCHITECTURE.md) — architecture et choix techniques
