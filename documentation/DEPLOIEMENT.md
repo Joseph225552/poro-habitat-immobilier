@@ -1,7 +1,7 @@
 # Mettre la démonstration en ligne sur Cloudflare Pages (gratuit)
 
 Ce guide vous permet de publier la démonstration Poro Habitat à une adresse du type
-**`https://poro-habitat-demo.pages.dev`**, sans rien payer et sans acheter de nom de domaine.
+**`https://poro-habitat-immobilier.vercel.app`**, sans rien payer et sans acheter de nom de domaine.
 Comptez environ 15 minutes. Tout se fait dans un navigateur, depuis un ordinateur ou un téléphone.
 
 > **Rien n’a été publié à ce jour.** La publication se fait uniquement quand vous suivez ces étapes.
@@ -69,7 +69,7 @@ Ce dernier réglage est **indispensable** : le dépôt contient aussi le site de
 et il faut indiquer à Cloudflare que la démonstration se trouve dans le dossier `poro-habitat`.
 
 **Variables d’environnement : vous n’avez rien à ajouter.** La version de Node.js (22) est indiquée dans le
-fichier `.node-version`, l’adresse `https://poro-habitat-demo.pages.dev` est déjà prévue dans le code,
+fichier `.node-version`, l’adresse `https://poro-habitat-immobilier.vercel.app` est déjà prévue dans le code,
 et l’indexation Google est désactivée par défaut.
 
 Cliquez enfin sur **Save and Deploy** (Enregistrer et déployer).
@@ -79,7 +79,7 @@ Cliquez enfin sur **Save and Deploy** (Enregistrer et déployer).
 1. Cloudflare affiche le journal de construction. Attendez 2 à 4 minutes.
    La ligne **« ✓ Export prêt pour Cloudflare Pages »** indique que les vérifications automatiques ont réussi.
 2. Quand **Success! Your project is deployed** (Succès) s’affiche, cliquez sur **Continue to project**.
-3. Votre adresse s’affiche en haut de la page, par exemple **`https://poro-habitat-demo.pages.dev`**.
+3. Votre adresse s’affiche en haut de la page, par exemple **`https://poro-habitat-immobilier.vercel.app`**.
    Cliquez dessus. La première ouverture peut prendre une minute le temps que l’adresse soit active.
 4. Vérifiez sur votre téléphone : la bande « Démonstration conceptuelle — site non officiel » doit être visible.
 
@@ -147,9 +147,15 @@ Le dossier contient un `vercel.json` (en-têtes de sécurité, `noindex`). Le si
 présent sur la branche principale (`main`) du dépôt.
 
 1. <https://vercel.com/new> → **Import** du dépôt `imprimerieTopNord`.
-2. **Project Name** : `poro-habitat-demo`.
+2. **Project Name** : `poro-habitat-immobilier`.
 3. **Root Directory** : cliquer sur « Edit » et choisir **`poro-habitat`** (étape indispensable).
 4. **Framework Preset** : Next.js (détecté automatiquement). Ne rien changer aux commandes.
-5. **Environment Variables** : `NEXT_PUBLIC_SITE_URL` = `https://poro-habitat-demo.vercel.app`
+5. **Environment Variables** : `NEXT_PUBLIC_SITE_URL` = `https://poro-habitat-immobilier.vercel.app`
    et `NEXT_PUBLIC_ALLOW_INDEXING` = `false`.
-6. **Deploy**. L’adresse publique s’affiche à la fin (ex. `https://poro-habitat-demo.vercel.app`).
+6. **Deploy**. L’adresse publique s’affiche à la fin (ex. `https://poro-habitat-immobilier.vercel.app`).
+
+## Publication réalisée
+
+La démonstration est publiée sur Vercel : **<https://poro-habitat-immobilier.vercel.app/>**
+(projet Vercel distinct, dépôt GitHub `poro-habitat-immobilier`, branche `main` : chaque envoi sur `main`
+republie automatiquement le site).

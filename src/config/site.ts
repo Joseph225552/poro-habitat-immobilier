@@ -1,6 +1,6 @@
 /** Paramètres techniques du site (URL, indexation, navigation). */
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://poro-habitat-demo.pages.dev').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://poro-habitat-immobilier.vercel.app').replace(/\/$/, ''),
   /** Démonstration : non indexée par défaut (voir .env.example). */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true',
   locale: 'fr_CI',
