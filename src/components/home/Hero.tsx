@@ -48,7 +48,7 @@ export function Hero() {
 
       <a
         href="#recherche"
-        className="fade-in absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.65rem] font-semibold tracking-[0.25em] text-white/75 uppercase md:flex lg:bottom-28"
+        className="fade-in absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.7rem] font-semibold tracking-[0.25em] text-white/75 uppercase md:flex lg:bottom-28"
         style={delay(1.3)}
       >
         Défiler
@@ -57,7 +57,7 @@ export function Hero() {
         </span>
       </a>
 
-      <p className="absolute top-4 right-4 z-10 max-w-[13rem] text-right text-[0.65rem] leading-snug text-white/75 sm:right-8 sm:max-w-none">
+      <p className="absolute top-4 right-4 z-10 max-w-[13rem] text-right text-[0.7rem] leading-snug text-white/80 sm:right-8 sm:max-w-none">
         Illustration 3D conceptuelle — ne représente pas un bien de l’agence
       </p>
     </section>

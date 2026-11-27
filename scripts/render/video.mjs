@@ -1,6 +1,6 @@
 /**
  * Génère la vidéo d'accueil : lent travelling latéral autour de la villa illustrative,
- * en aller-retour (boucle sans saut). Sorties : public/videos/villa-{paysage,portrait}.mp4
+ * en aller-retour (boucle sans saut). Sorties : public/videos/villa-{paysage,portrait}.mp4 (+ villa-portrait-540.mp4 pour téléphones)
  */
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -46,6 +46,12 @@ for (const v of variants.filter((x) => !only || x.name.includes(only))) {
     '-profile:v', 'high', '-movflags', '+faststart', '-an', path.join(outDir, `${v.name}.mp4`)])
   // Image d'attente (poster) issue de la première image
   execFileSync('convert', [path.join(dir, 'f0000.png'), '-resize', `${v.width}x`, '-quality', '78', path.join(outDir, `${v.name}-poster.webp`)])
+  // Variante allégée pour téléphones (540×960, ~340 Ko) : la vidéo est un fond derrière un voile sombre.
+  if (v.name === 'villa-portrait') {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(outDir, `${v.name}.mp4`),
+      '-vf', 'scale=540:960:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30',
+      '-profile:v', 'main', '-movflags', '+faststart', '-an', path.join(outDir, `${v.name}-540.mp4`)])
+  }
   console.log(`✓ ${v.name}.mp4`)
 }
 await browser.close()

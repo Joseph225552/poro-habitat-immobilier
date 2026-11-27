@@ -42,7 +42,7 @@ export function LandFocus() {
           </div>
         </Reveal>
       </div>
-      <p className="absolute right-4 bottom-4 text-[0.65rem] text-white/75 sm:right-8">Illustration conceptuelle 3D</p>
+      <p className="absolute right-4 bottom-4 text-xs text-white/80 sm:right-8">Illustration conceptuelle 3D</p>
     </section>
   )
 }

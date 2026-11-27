@@ -38,7 +38,7 @@ export default function RealisationsPage() {
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((item) => (
                 <li key={item.id}>
-                  <Picture image={item.image} sizes="(min-width: 1024px) 30vw, 92vw" className="aspect-[4/3] overflow-hidden rounded-2xl bg-line" />
+                  <Picture image={item.image} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="aspect-[4/3] overflow-hidden rounded-2xl bg-line" />
                   <p className="mt-3 font-display font-semibold">{item.title}</p>
                 </li>
               ))}

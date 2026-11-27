@@ -27,7 +27,7 @@ export function PageHero({ kicker, title, intro, crumbs, image, imageCaption, ch
               <li key={crumb.label} className="flex items-center gap-1.5">
                 {i > 0 ? <ChevronRight className="size-3.5 text-grey" aria-hidden="true" /> : null}
                 {crumb.href ? (
-                  <Link href={crumb.href} className="transition-colors hover:text-ink">{crumb.label}</Link>
+                  <Link href={crumb.href} className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-ink">{crumb.label}</Link>
                 ) : (
                   <span aria-current="page" className="text-ink">{crumb.label}</span>
                 )}

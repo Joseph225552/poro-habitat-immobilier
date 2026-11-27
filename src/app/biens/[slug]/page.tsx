@@ -62,7 +62,7 @@ export default async function PropertyPage({ params }: Params) {
         <nav aria-label="Fil d’Ariane">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
             <li><Link href="/" className="hover:text-ink">Accueil</Link></li>
-            <li className="flex items-center gap-1.5"><ChevronRight className="size-3.5 text-grey" aria-hidden="true" /><Link href="/biens" className="hover:text-ink">Nos biens</Link></li>
+            <li className="flex items-center gap-1.5"><ChevronRight className="size-3.5 text-grey" aria-hidden="true" /><Link href="/biens" className="-my-3 inline-flex min-h-11 items-center hover:text-ink">Nos biens</Link></li>
             <li className="flex items-center gap-1.5"><ChevronRight className="size-3.5 text-grey" aria-hidden="true" /><span aria-current="page" className="text-ink">{property.title}</span></li>
           </ol>
         </nav>

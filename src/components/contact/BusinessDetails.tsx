@@ -18,7 +18,7 @@ export function BusinessDetails({ tone = 'light' }: { tone?: 'light' | 'dark' })
           Téléphone publié
         </dt>
         <dd className="mt-1 pl-8">
-          <ContactLink kind="phone" className="font-semibold hover:underline">{business.phone.display}</ContactLink>
+          <ContactLink kind="phone" className="-my-3 inline-flex min-h-11 items-center font-semibold hover:underline">{business.phone.display}</ContactLink>
         </dd>
       </div>
       <div>

@@ -123,9 +123,10 @@
     background: rgb(21 21 21 / 0.78);
     color: #fff;
     padding: 0.3rem 0.7rem;
-    font-size: 0.62rem;
+    /* 11 px minimum : ces mentions (« illustration », « exemple ») doivent rester lisibles sur téléphone. */
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     backdrop-filter: blur(6px);
   }
