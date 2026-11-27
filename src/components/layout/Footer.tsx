@@ -103,7 +103,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 py-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {business.name} — {demoNotice}
+            {demoNotice} Maquette réalisée sans validation de l’entreprise, {year}.
           </p>
           <p className="max-w-xl md:text-right">
             Biens, prix et visuels présentés à titre d’exemple. Images : rendus 3D conceptuels créés pour la démonstration.
