@@ -32,7 +32,14 @@ export default function PropertiesPage() {
       </PageHero>
       <section aria-label="Catalogue" className="container-site py-12 sm:py-16">
         {/* Sans JavaScript, la liste complète reste consultable. */}
-        <Suspense fallback={<PropertyGrid items={properties} />}>
+        <Suspense
+          fallback={
+            // Même ancre que le catalogue : un lien partagé « /biens?…#resultats » descend dès le premier affichage.
+            <div id="resultats" className="scroll-mt-28">
+              <PropertyGrid items={properties} />
+            </div>
+          }
+        >
           <PropertyCatalog items={properties} />
         </Suspense>
       </section>
